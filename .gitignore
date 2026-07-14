@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# uv / venv
+.venv/
+# uv.lock はコミットして再現性を担保する（無視しない）
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

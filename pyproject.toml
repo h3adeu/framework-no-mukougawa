@@ -1,0 +1,35 @@
+[project]
+name = "framework-no-mukougawa"
+version = "1.0.0"
+description = "書籍『フレームワークの向こう側』（Vol.1〜Vol.3）サンプルコード"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    # Vol.1: フレームワークが WSGI をどう扱うかを示す例（src/docs/part1/app.py）
+    "bottle>=0.13",
+]
+
+[project.optional-dependencies]
+# Vol.3 の本番サーバ構成例（Gunicorn + Uvicorn ワーカー）を実際に動かす場合のみ。
+#   uv sync --extra servers
+servers = [
+    "gunicorn>=23",
+    "uvicorn>=0.30",
+    "uvicorn-worker>=0.3",
+]
+
+[dependency-groups]
+# テスト実行用（uv sync で既定インストールされる）
+dev = [
+    "pytest>=8",
+]
+
+# このリポジトリは「読んで動かすサンプル集」であり、インストール可能な
+# パッケージではない。uv にプロジェクト自身のビルドを試みさせない。
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
